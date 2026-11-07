@@ -1,17 +1,21 @@
-import { prisma } from "../lib/prisma"; 
+import { prisma } from "../lib/prisma";
 
-export async function searchCategory(key:string) {
+export async function searchCategory(key: string) {
 
-    const result = await prisma.category.findFirst({
-        where:{
-            name:{
-                equals:key,
-                mode:"insensitive"
+    const result = await prisma.category.findMany({
+        where: {
+            name: {
+                contains: key.trim(),
+                mode: "insensitive"
             }
+        },
+        include: {
+            image: true
+        },
+        orderBy: {
+            createdAt: "desc"
         }
     });
 
     return result;
-
 }
-
